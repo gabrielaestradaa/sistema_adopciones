@@ -100,15 +100,6 @@ Ejecutar:
 ./refugio
 ```
 
-## Autor
-
-[Tu nombre]
-
-## Cómo compilarlo 
-
-```
-g++ main.cpp -o adopciones
-./adopciones
 ```
 ## Autora
 
