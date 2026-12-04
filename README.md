@@ -49,7 +49,7 @@ En esta sección se muestra cuánto tiempo y memoria necesita cada operación, c
 | Filtrar mascotas | O(n) | O(n) | O(n) |
 | Ver todas las mascotas | O(n) | O(n) | O(1) |
 | Guardar cambios | O(n) | O(n) | O(1) |
-|
+
 
 **Explicación de las complejidades:**
 
