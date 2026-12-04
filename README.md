@@ -38,7 +38,7 @@ La tabla tiene 1009 casillas, un número primo que ayuda a distribuir los identi
 
 ### Complejidad de las funciones del programa
 
-En esta sección se muestra cuánto tiempo y memoria necesita cada operación, considerando que `n` representa la cantidad de mascotas y `k` la cantidad de caracteres de un texto ingresado.
+En esta sección se muestra cuánto tiempo y memoria necesita cada operación, considerando que `n` representa la cantidad de mascotas 
 
 | **Función** | **Tiempo promedio** | **Peor caso** | **Espacio adicional** |
 |---|---|---|---|
