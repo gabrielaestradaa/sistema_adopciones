@@ -60,7 +60,6 @@ En esta sección se muestra cuánto tiempo y memoria necesita cada operación, c
 - **Filtrar mascotas:** se revisa cada registro y las mascotas que cumplen las condiciones se agregan a una lista temporal. El recorrido requiere O(n) y la lista adicional puede ocupar O(n).
 - **Ver todas las mascotas:** se recorre la lista para calcular el ancho de las columnas y después se vuelve a recorrer para mostrar los registros. Por eso requiere O(n).
 - **Guardar cambios:** se recorre la lista y se escribe cada mascota en el archivo, por lo que requiere O(n).
-- **Validar texto:** depende de la cantidad de caracteres que se ingresan, representada por `k`.
 
 ### Complejidad total del programa
 
