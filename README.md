@@ -1,58 +1,72 @@
 # Huellitas a Salvo: Refugio de Mascotas
 
-Este programa representa el funcionamiento de un refugio de mascotas. Al ejecutarlo, se cargan los registros que están almacenados en el archivo `mascotas.csv`. Por medio de un menú, es posible agregar nuevas mascotas, localizar una utilizando su ID, visualizar el catálogo acomodado por nombre, edad, especie, raza o tamaño, aplicar filtros por especie y/o tamaño, y consultar todos los registros respetando el orden en el que llegaron al refugio. La información modificada se guarda en el mismo archivo `mascotas.csv`, reemplazando los datos anteriores.
+Este programa representa el funcionamiento de un refugio de mascotas. Al iniciarlo, se cargan los registros guardados en `mascotas.csv`. Por medio de un menú se pueden registrar nuevas mascotas, buscarlas por su ID, consultar el catálogo ordenado por diferentes características, aplicar filtros por especie y tamaño, y ver todos los registros en el orden en que llegaron al refugio. Los cambios se pueden guardar en el mismo archivo, reemplazando la información anterior.
 
-**Problema que resuelve:** En un refugio se reciben animales constantemente, por lo que mantener todos sus datos organizados manualmente puede resultar complicado. Este sistema facilita la búsqueda de mascotas por su ID y permite consultar el catálogo mediante diferentes criterios de ordenamiento y filtros, ayudando a encontrar animales adecuados para cada familia.
+**Problema que resuelve:** En un refugio se reciben mascotas constantemente y mantener todos sus datos organizados puede ser complicado. Este programa facilita la consulta de sus registros, permite encontrar mascotas por su ID y ayuda a organizar el catálogo según sus características.
 
 ## SICT0302: Toma Decisiones
 
-### Justificación de las Estructuras de Datos y del Algoritmo de Ordenamiento
+### Justificación de las estructuras de datos y del algoritmo de ordenamiento
 
-#### Algoritmo de Ordenamiento: Merge Sort [O(n log(n))]
+#### Merge Sort [O(n log n)]
 
-Este algoritmo se utiliza para presentar el catálogo de mascotas organizado por nombre, edad, especie, raza o tamaño. Debido a que el número de animales registrados puede aumentar constantemente, es importante contar con un método que funcione eficientemente aunque existan muchos elementos.
+Se eligió Merge Sort para ordenar el catálogo por nombre, edad, especie, raza o tamaño. La idea es poder organizar los registros sin importar si hay pocas o muchas mascotas.
 
-Se eligió Merge Sort porque mantiene una complejidad de O(n log n) en todos los casos, incluido el peor. Esto es una ventaja en comparación con QuickSort, que puede alcanzar O(n²) en ciertas situaciones. También es un algoritmo estable, por lo que cuando dos mascotas tienen el mismo valor en el criterio seleccionado, se conserva el orden en el que fueron registradas. Como se implementó utilizando una lista ligada, el ordenamiento se realiza modificando los apuntadores de los nodos, sin requerir un arreglo auxiliar.
+Una de las razones para elegirlo es que mantiene una complejidad de O(n log n) en el mejor, promedio y peor caso. Además, es estable, por lo que conserva el orden relativo de las mascotas cuando tienen el mismo valor en el criterio seleccionado.
 
-Para organizar las mascotas por tamaño, no se utiliza el orden alfabético, ya que los resultados no quedarían de menor a mayor. En su lugar, se asigna un valor numérico a cada categoría: Pequeño = 0, Mediano = 1 y Grande = 2. Esto permite mostrar los tamaños de forma ascendente.
+También se tomó en cuenta que el proyecto utiliza una lista ligada. Por eso, el algoritmo se implementó modificando los apuntadores de los nodos, sin tener que pasar los datos a otro arreglo para ordenarlos.
+
+Para ordenar por tamaño se asignó un valor a cada categoría: Pequeño = 0, Mediano = 1 y Grande = 2. Esto permite acomodar las mascotas de menor a mayor, en lugar de hacerlo alfabéticamente.
 
 #### Lista Ligada [O(1) al insertar]
 
-La lista ligada contiene todas las mascotas del refugio y mantiene el orden en el que fueron agregadas. Se utiliza para recorrer los registros, mostrar las mascotas, consultar los IDs disponibles, aplicar filtros, almacenar los datos en el archivo y generar el catálogo ordenado.
+La lista ligada es la estructura principal del refugio. En ella se guardan todas las mascotas y se conserva el orden en que fueron registradas. Se utiliza para recorrer los datos, mostrar el catálogo, aplicar filtros y guardar la información en el archivo.
 
-Se seleccionó esta estructura porque puede aumentar de tamaño sin necesidad de definir desde el principio cuántas mascotas se van a registrar. Además, cuenta con el apuntador `fin`, que permite agregar elementos al final en O(1), evitando recorrer todos los nodos. Cuando se necesita ordenar el catálogo, se utiliza una copia de la lista para conservar intacto el orden de registro de la estructura principal.
+Se eligió porque no es necesario conocer desde el principio cuántas mascotas tendrá el refugio. La lista puede crecer conforme se agregan nuevos registros. Además, se utiliza un apuntador llamado `fin`, que permite insertar una mascota al final en O(1), sin recorrer todos los nodos.
+
+Otra decisión fue conservar el orden original de las mascotas. Por eso, cuando se solicita ordenar el catálogo, primero se crea una copia de la lista y se aplica Merge Sort sobre ella. Así, el orden de llegada no cambia en la lista principal.
 
 #### Tabla Hash con Prueba Lineal [O(1) en promedio]
 
-La tabla hash almacena las mascotas tomando su ID como llave. Se utiliza para realizar búsquedas por identificador y comprobar que no se registren IDs que ya existen.
+La tabla hash se utiliza para buscar mascotas mediante su ID y evitar que se registren identificadores repetidos.
 
-Para determinar la posición de cada mascota se aplica la operación `X % size`, donde X representa su ID. Cuando la posición calculada ya está ocupada, se revisan las siguientes casillas hasta encontrar un espacio disponible. A este procedimiento se le conoce como prueba lineal, que es el método utilizado para resolver colisiones.
+Para calcular la posición de cada mascota se utiliza la operación `ID % size`. Si esa casilla ya está ocupada, se revisan las siguientes hasta encontrar una disponible. Este método se conoce como prueba lineal y permite resolver las colisiones.
 
-Se eligió esta estructura porque permite localizar mascotas en O(1) en promedio, sin tener que recorrer todos los elementos de la lista ligada. La tabla tiene un tamaño de 1009, que es un número primo y ayuda a distribuir mejor los identificadores para disminuir las colisiones.
+Se eligió porque buscar una mascota recorriendo toda la lista tomaría O(n). En cambio, con la tabla hash la búsqueda puede realizarse en O(1) en promedio.
+
+La tabla tiene 1009 casillas, un número primo que ayuda a distribuir los identificadores. Se decidió utilizar un tamaño fijo porque el proyecto tiene una cantidad limitada de espacios para registrar mascotas. Cuando la tabla se llena, el programa ya no permite agregar más registros.
 
 ### Complejidad de las funciones del programa
 
-| **Función** | **Complejidad Temporal Promedio** | **Complejidad Temporal Peor Caso** | **Complejidad Espacial** |
+En esta sección se muestra cuánto tiempo y memoria necesita cada operación, considerando que `n` representa la cantidad de mascotas y `k` la cantidad de caracteres de un texto ingresado.
+
+| **Función** | **Tiempo promedio** | **Peor caso** | **Espacio adicional** |
 |---|---|---|---|
-| Cargar mascotas (leer CSV) | O(n) | O(n²) | O(n) |
+| Cargar mascotas | O(n) | O(n²) | O(n) |
 | Registrar mascota | O(n) | O(n) | O(1) |
-| Buscar mascota por ID | O(1) búsqueda / O(n) al mostrar IDs | O(n) | O(1) |
-| Ordenar catálogo | O(n log(n)) | O(n log(n)) | O(n) |
+| Buscar mascota por ID y mostrar IDs | O(n) | O(n) | O(1) |
+| Ordenar catálogo | O(n log n) | O(n log n) | O(n) |
 | Filtrar mascotas | O(n) | O(n) | O(n) |
 | Ver todas las mascotas | O(n) | O(n) | O(1) |
-| Guardar cambios en el archivo | O(n) | O(n) | O(1) |
-| Validar texto ingresado | O(k) | O(k) | O(1) |
+| Guardar cambios | O(n) | O(n) | O(1) |
+| Validar texto | O(k) | O(k) | O(1) |
 
-- **Cargar mascotas:** cada registro se agrega a la lista en O(1) y a la tabla hash en O(1) en promedio. Si se producen muchas colisiones, insertar en la tabla puede requerir O(n). Por esta razón, la carga completa podría alcanzar O(n²) en el peor caso.
-- **Registrar mascota:** su complejidad es O(n), porque necesita recorrer la lista para identificar el ID más grande y generar el siguiente número.
-- **Ordenar catálogo:** primero se crea una copia de la lista, lo que requiere O(n), y después se ejecuta Merge Sort con una complejidad de O(n log n). La copia utiliza O(n) de espacio y las llamadas recursivas O(log n).
-- **Validar texto:** su tiempo depende de la cantidad de caracteres que ingresa el usuario, representada por la variable k.
+**Explicación de las complejidades:**
 
-### Complejidad Total del Programa
+- **Cargar mascotas:** se lee cada registro y se agrega a la lista en O(1). También se inserta en la tabla hash, que funciona en O(1) en promedio. Si se producen muchas colisiones, la carga puede llegar a O(n²).
+- **Registrar mascota:** primero se recorre la lista para encontrar el ID más grande y calcular el siguiente. Por eso requiere O(n). Después, agregarla a la lista toma O(1) y guardarla en la tabla hash toma O(1) en promedio.
+- **Buscar mascota por ID:** la búsqueda en la tabla hash es O(1) en promedio y O(n) en el peor caso. Sin embargo, el programa muestra primero los IDs disponibles recorriendo la lista, por lo que la operación completa requiere O(n).
+- **Ordenar catálogo:** primero se copia la lista en O(n) y después se utiliza Merge Sort en O(n log n). El espacio adicional es O(n) por la copia y O(log n) por las llamadas recursivas.
+- **Filtrar mascotas:** se revisa cada registro y las mascotas que cumplen las condiciones se agregan a una lista temporal. El recorrido requiere O(n) y la lista adicional puede ocupar O(n).
+- **Ver todas las mascotas:** se recorre la lista para calcular el ancho de las columnas y después se vuelve a recorrer para mostrar los registros. Por eso requiere O(n).
+- **Guardar cambios:** se recorre la lista y se escribe cada mascota en el archivo, por lo que requiere O(n).
+- **Validar texto:** depende de la cantidad de caracteres que se ingresan, representada por `k`.
 
-**Complejidad temporal total:** tomando en cuenta la lectura del archivo `mascotas.csv` y las operaciones que se pueden realizar desde el menú, ordenar el catálogo es una de las operaciones que requiere mayor tiempo. Por lo tanto, la complejidad temporal general es O(n log(n)) en el caso promedio. En el peor caso puede llegar a O(n²), debido a las posibles colisiones que ocurren al insertar los registros en la tabla hash durante la carga del archivo.
+### Complejidad total del programa
 
-**Complejidad espacial total:** el programa almacena las n mascotas en los nodos de la lista ligada y en el arreglo de la tabla hash. Además, cuando se ordena o filtra el catálogo, se genera una copia temporal de la lista. Por este motivo, la complejidad espacial total es O(n).
+**Complejidad temporal:** depende de las operaciones que realice el usuario. Ordenar el catálogo requiere O(n log n), mientras que buscar, filtrar y guardar requieren O(n) cuando se considera todo el proceso de cada opción. La carga inicial puede alcanzar O(n²) en el peor caso por las colisiones de la tabla hash.
+
+**Complejidad espacial:** las mascotas se almacenan tanto en la lista ligada como en la tabla hash. Además, al ordenar o filtrar se crean listas temporales. Por esta razón, el espacio utilizado crece proporcionalmente a la cantidad de mascotas, es decir, O(n).
 
 ## SICT0301: Evalúa los componentes
 
@@ -60,43 +74,47 @@ Se eligió esta estructura porque permite localizar mascotas en O(1) en promedio
 
 #### Lista Ligada
 
-- Insertar al final - O(1) (se utiliza el apuntador `fin`).
-- Recorrer - O(n) (se visita cada mascota de la lista).
-- Obtener el siguiente ID - O(n) (se recorre la lista para encontrar el identificador mayor).
+- Insertar al final: O(1), porque se utiliza el apuntador `fin`.
+- Recorrer la lista: O(n), porque se visita cada nodo.
+- Obtener el siguiente ID: O(n), porque se busca el identificador más grande.
+- Ordenar la lista: O(n log n), utilizando Merge Sort.
 
 #### Tabla Hash con Prueba Lineal
 
-- Insertar (`put`), buscar (`contains` y `get`) - O(1) en promedio.
-- En el peor escenario, estas operaciones pueden ser O(n), cuando se generan varias colisiones y es necesario avanzar por diferentes posiciones hasta encontrar el elemento.
+- Insertar (`put`): O(1) en promedio.
+- Buscar (`contains` y `get`): O(1) en promedio.
+- En el peor caso, estas operaciones pueden llegar a O(n) cuando hay muchas colisiones y es necesario revisar varias casillas.
 
-#### Algoritmo de Ordenamiento
+#### Merge Sort
 
-Merge Sort - O(n log n) en el mejor, promedio y peor caso.
+La complejidad de Merge Sort es O(n log n) en el mejor, promedio y peor caso.
 
-Su funcionamiento se representa con la expresión T(n) = 2T(n/2) + O(n). Esto indica que la lista se divide en dos partes de manera recursiva hasta llegar a elementos individuales. Después, se combinan los elementos en orden. El proceso de división tiene aproximadamente log n niveles y en cada nivel la combinación requiere O(n).
+Su funcionamiento consiste en dividir la lista en partes más pequeñas hasta separar los elementos. Después, compara y combina esas partes en orden. En cada nivel se revisan los elementos y el proceso se repite hasta completar el ordenamiento.
 
 ## SICT0303: Implementa acciones científicas
 
-El programa se encuentra dividido en cuatro archivos principales:
+El programa está dividido en cuatro archivos principales:
 
-- **mascota.h:** contiene la definición de los datos de cada mascota (ID, nombre, especie, raza, edad y tamaño), además de sus respectivos métodos.
-- **lista.h:** desarrolla la Lista Ligada, donde se almacenan las mascotas siguiendo el orden en que fueron registradas. También incluye la implementación de Merge Sort para ordenar el catálogo.
-- **hash.h:** contiene la Tabla Hash que utiliza prueba lineal para resolver colisiones y permite encontrar mascotas mediante su ID.
-- **main.cpp:** reúne las estructuras de datos y administra el menú principal. También se encarga de validar la información proporcionada por el usuario. Los campos de nombre, especie y raza únicamente permiten letras y espacios, mientras que el tamaño se selecciona desde un menú. Los registros se presentan en forma de tabla.
+- **mascota.h:** contiene la clase `Mascota`, donde se guardan el ID, nombre, especie, raza, edad y tamaño de cada animal. También incluye los métodos para consultar sus datos.
+- **lista.h:** contiene la lista ligada, que mantiene las mascotas en orden de registro. También incluye Merge Sort para ordenar el catálogo.
+- **hash.h:** contiene la tabla hash que utiliza prueba lineal para resolver colisiones y buscar mascotas mediante su ID.
+- **main.cpp:** contiene el menú y las funciones que conectan las estructuras de datos. También se encarga de registrar, buscar, filtrar, mostrar y guardar las mascotas.
 
-El programa también utiliza operaciones para leer y escribir archivos. Al iniciarse, obtiene los registros de `mascotas.csv` y construye las mascotas correspondientes. Si encuentra alguna línea con un formato incorrecto o un ID que ya se encuentra registrado, esa información se omite. Cuando se guardan los cambios, se reemplaza el contenido del archivo con todos los registros actuales de la lista, manteniendo los datos actualizados.
+Para evitar datos incorrectos, el programa valida los nombres, especies y razas cuando se registran desde el menú, permitiendo únicamente letras y espacios. El tamaño se selecciona mediante opciones para mantener los mismos nombres en los registros.
+
+Al iniciar, se leen los datos de `mascotas.csv` y se agregan a las estructuras. Si se encuentra una línea incorrecta, un ID inválido o un identificador repetido, el registro se ignora. Al guardar los cambios, se reemplaza el contenido del archivo con todas las mascotas que se encuentran actualmente en la lista.
 
 ## SEG0701: Cultura digital
 
-Este proyecto utiliza un programa computacional para representar la administración de un refugio de mascotas. Su funcionamiento permite mantener organizada la información de los animales, realizar consultas de manera rápida y facilitar la búsqueda de mascotas, contribuyendo a que el proceso de adopción sea más sencillo.
+Este proyecto utiliza la programación para facilitar la organización de un refugio de mascotas. Permite mantener actualizada la información, realizar búsquedas y consultar los registros de manera más sencilla, apoyando la administración de los animales.
 
 ## Cómo compilar y ejecutar
 
-El archivo `mascotas.csv` debe encontrarse en la misma carpeta que el programa. Cada registro debe respetar el siguiente formato:
+El archivo `mascotas.csv` debe estar en la misma carpeta que el programa. Cada registro debe tener el siguiente formato, sin encabezados:
 
 ```csv
-id,nombre,especie,raza,edad,tamano
 1,Luna,Perro,Labrador,3,Grande
+2,Milo,Gato,Siames,2,Pequeno
 ```
 
 **Compilar:**
@@ -113,4 +131,4 @@ g++ -std=c++11 main.cpp -o adopciones
 
 ## Autora
 
-Gabriela Estrada Guerrero :)
+Gabriela Estrada Guerrero
