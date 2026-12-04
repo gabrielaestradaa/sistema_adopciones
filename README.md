@@ -109,13 +109,6 @@ Este proyecto utiliza la programación para facilitar la organización de un ref
 
 ## Cómo compilar y ejecutar
 
-El archivo `mascotas.csv` debe estar en la misma carpeta que el programa. Cada registro debe tener el siguiente formato, sin encabezados:
-
-```csv
-1,Luna,Perro,Labrador,3,Grande
-2,Milo,Gato,Siames,2,Pequeno
-```
-
 **Compilar:**
 
 ```bash
